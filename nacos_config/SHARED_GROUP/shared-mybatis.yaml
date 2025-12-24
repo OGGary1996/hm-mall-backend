@@ -1,0 +1,10 @@
+mybatis-plus:
+  configuration:
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+  global-config:
+    db-config:
+      update-strategy: not_null
+      id-type: auto
+  # 由各个微服务环境配置中的变量提供
+  mapper-locations: ${hm.mybatis.mapper-locations}
+  type-aliases-package: ${hm.mybatis.type-aliases-package}

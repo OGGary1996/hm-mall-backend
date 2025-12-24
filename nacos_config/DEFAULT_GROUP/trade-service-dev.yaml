@@ -1,0 +1,51 @@
+hm:
+  db:
+    host: localhost
+    port: 3306
+    user: dev
+    pw: dev123
+    database: hmall-trade
+
+  swagger:
+    title: Hmall trade service APIs Documentation
+    desc: Hmall trade service APIs Documentation
+    package: com.hmall.trade.controller
+
+  mybatis:
+    type-aliases-package: com.hmall.trade.domain.po
+    mapper-locations: classpath*:mapper/**/*.xml
+    
+  logging:
+    level: debug
+  
+  feign:
+    client:
+      config:
+        default:
+          loggerLevel: FULL
+    sentinel:
+      enabled: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: hmall
+    password: hmall
+    virtual-host: /hmall
+
+spring:
+  rabbitmq:
+    # 发送者确认
+    publisher-confirm-type: correlated
+    # 发送失败返回
+    publisher-returns: true
+    # Consumer自动确认
+    listener:
+      simple:
+        acknowledge-mode: auto
+        retry:
+          enabled: true             # 开启消费者重试
+          max-attempts: 3           # 最大尝试次数（包含第一次）
+          initial-interval: 1000    # 第一次重试间隔（ms）
+          multiplier: 2.0           # 间隔倍数
+          max-interval: 10000       # 最大重试间隔

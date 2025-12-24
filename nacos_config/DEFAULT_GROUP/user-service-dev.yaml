@@ -1,0 +1,41 @@
+hm:
+  db:
+    host: localhost
+    port: 3306
+    user: dev
+    pw: dev123
+    database: hmall-user
+
+  swagger:
+    title: Hmall user service APIs Documentation
+    desc: Hmall user service APIs Documentation
+    package: com.hmall.user.controller
+
+  mybatis:
+    type-aliases-package: com.hmall.user.domain.po
+    mapper-locations: classpath*:mapper/**/*.xml
+    
+  logging:
+    level: debug
+
+  jwt:
+    location: classpath:hmall.jks
+    alias: hmall
+    password: hmall123
+    tokenTTL: 30m
+  # keytool -genkeypair -alias hmall -keyalg RSA -keypass hmall123 -keystore hmall.jks -storepass hmall123
+
+  feign:
+    client:
+      config:
+        default:
+          loggerLevel: FULL
+    sentinel:
+      enabled: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: hmall
+    password: hmall
+    virtual-host: /hmall

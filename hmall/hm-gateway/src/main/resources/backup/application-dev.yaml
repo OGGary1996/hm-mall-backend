@@ -1,0 +1,4 @@
+hm:
+  nacos:
+    addr: localhost
+    port: 8848

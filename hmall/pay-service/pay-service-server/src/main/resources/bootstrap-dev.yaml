@@ -1,0 +1,7 @@
+hm:
+  nacos:
+    server-addr: localhost
+    server-port: 8848
+  sentinel:
+    dashboard-addr: localhost
+    dashboard-port: 8090

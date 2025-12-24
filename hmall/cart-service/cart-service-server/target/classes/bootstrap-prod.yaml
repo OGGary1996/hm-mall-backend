@@ -1,0 +1,7 @@
+hm:
+  nacos:
+    server-addr: hmall-nacos
+    server-port: 8848
+  sentinel:
+    dashboard-addr: hmall-sentinel
+    dashboard-port: 8090

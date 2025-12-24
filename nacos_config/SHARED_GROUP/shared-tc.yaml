@@ -1,0 +1,16 @@
+seata:
+  # 客户端使用 Nacos 发现 TC
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server       # 要与 TC server 配置一致
+      server-addr: ${hm.nacos.server-addr}:${hm.nacos.server-port}
+      group: SEATA_GROUP
+      namespace: ""                   # 使用 public，可根据你 TC 的配置调整
+      username: nacos
+      password: nacos
+
+  tx-service-group: hmall # 事务组名称
+  service:
+    vgroup-mapping: # 事务组与集群的映射关系
+      hmall: "default" # 所有服务都没有划分集群，保持默认

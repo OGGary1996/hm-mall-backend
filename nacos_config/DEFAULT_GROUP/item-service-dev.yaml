@@ -1,0 +1,38 @@
+hm:
+  db:
+    host: localhost
+    port: 3306
+    user: dev
+    pw: dev123
+    database: hmall-item
+
+  swagger:
+    title: Hmall item service APIs Documentation
+    desc: Hmall item service APIs Documentation
+    package: com.hmall.item.controller
+
+  mybatis:
+    type-aliases-package: com.hmall.item.domain.po
+    mapper-locations: classpath*:mapper/**/*.xml
+    
+  logging:
+    level: debug
+  
+  feign:
+    client:
+      config:
+        default:
+          loggerLevel: FULL
+    sentinel:
+      enabled: true
+  
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: hmall
+    password: hmall
+    virtual-host: /hmall
+
+  elasticsearch:
+    host: localhost
+    port: 9200

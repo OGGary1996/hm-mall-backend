@@ -1,0 +1,10 @@
+spring:
+  rabbitmq:
+    host: ${hm.rabbitmq.host}
+    port: ${hm.rabbitmq.port}
+    username: ${hm.rabbitmq.username}
+    password: ${hm.rabbitmq.password}
+    virtual-host: ${hm.rabbitmq.virtual-host}
+    listener:
+      simple:
+        prefetch: 1

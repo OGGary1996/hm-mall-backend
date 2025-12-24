@@ -1,0 +1,7 @@
+feign:
+  client:
+    config:
+      default:
+        loggerLevel: ${hm.feign.client.config.default.loggerLevel}
+  sentinel:
+    enabled: ${hm.feign.sentinel.enabled}

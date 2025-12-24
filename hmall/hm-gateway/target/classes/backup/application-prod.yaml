@@ -1,0 +1,4 @@
+hm:
+  nacos:
+    addr: hmall-nacos
+    port: 8848

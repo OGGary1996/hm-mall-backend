@@ -1,0 +1,11 @@
+hm:
+  db:
+    host: hmall-mysql
+    port: 3306
+    user: root
+    pw: '050715'
+    database: hmall-item
+
+  nacos:
+    addr: hmall-nacos
+    port: 8848

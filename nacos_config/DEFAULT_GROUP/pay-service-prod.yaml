@@ -1,0 +1,42 @@
+hm:
+  db:
+    host: localhost
+    port: 3306
+    user: root
+    pw: '050715'
+    database: hmall-pay
+
+  swagger:
+    title: Hmall pay service APIs Documentation
+    desc: Hmall pay service APIs Documentation
+    package: com.hmall.pay.controller
+
+  mybatis:
+    type-aliases-package: com.hmall.pay.domain.po
+    mapper-locations: classpath*:mapper/**/*.xml
+    
+  logging:
+    level: info
+  
+  feign:
+    client:
+      config:
+        default:
+          loggerLevel: NONE
+    sentinel:
+      enabled: true
+
+  rabbitmq:
+    host: hmall-rabbitmq
+    port: 5672
+    username: hmall
+    password: hmall
+    virtual-host: /hmall
+
+# RabbitMQ发布者确认
+spring:
+  rabbitmq:
+    # 发送者确认
+    publisher-confirm-type: correlated
+    # 发送失败返回
+    publisher-returns: true

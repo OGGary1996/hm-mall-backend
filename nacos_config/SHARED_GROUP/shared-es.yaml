@@ -1,0 +1,4 @@
+elasticsearch:
+  host: ${hm.elasticsearch.host}
+  port: ${hm.elasticsearch.port}
+  scheme: http

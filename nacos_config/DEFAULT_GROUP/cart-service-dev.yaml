@@ -1,0 +1,37 @@
+hm:
+  db:
+    host: localhost
+    port: 3306
+    user: dev
+    pw: dev123
+    database: hmall-cart
+
+  swagger:
+    title: Hmall cart service APIs Documentation
+    desc: Hmall cart service APIs Documentation
+    package: com.hmall.cart.controller
+
+  mybatis:
+    type-aliases-package: com.hmall.cart.domain.po
+    mapper-locations: classpath*:mapper/**/*.xml
+    
+  logging:
+    level: debug
+
+  feign:
+    client:
+      config:
+        default:
+          loggerLevel: FULL
+    sentinel:
+      enabled: true
+  
+  cart:
+    maxItem: 10
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: hmall
+    password: hmall
+    virtual-host: /hmall
